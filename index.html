@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroFitt | Precision You Can Trust</title>
+<meta name="description" content="Premium surgical and medical products for hospitals, clinics, and healthcare professionals. ISO certified. Trusted by 5000+ institutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* =====================================================
+   CUSTOMER STYLES
+   ===================================================== */
+  :root {
+    --navy: #0B1F3A;
+    --blue: #1A4C8B;
+    --sky: #2E7DD1;
+    --teal: #0B9A8A;
+    --mint: #E6F7F5;
+    --ice: #EEF4FC;
+    --white: #FFFFFF;
+    --gray-100: #F7F8FA;
+    --gray-200: #E9ECF0;
+    --gray-400: #9BA6B4;
+    --gray-600: #5C6878;
+    --gray-800: #2D3748;
+    --accent: #00C9A7;
+    --danger: #E53E3E;
+    --gold: #D4A843;
+    --shadow-sm: 0 1px 3px rgba(11,31,58,0.08);
+    --shadow-md: 0 4px 16px rgba(11,31,58,0.10);
+    --shadow-lg: 0 12px 40px rgba(11,31,58,0.14);
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--gray-800);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; line-height: 1.2; }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid var(--gray-200);
+    backdrop-filter: blur(12px);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; gap: 24px;
+    padding: 0 32px; height: 68px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--navy); flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; background: var(--blue);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .logo-icon::before {
+    content: '+'; color: white; font-size: 22px; font-weight: 300; line-height: 1;
+  }
+  .logo-text { font-family: 'DM Serif Display', serif; font-size: 22px; letter-spacing: -0.3px; }
+  .logo-text span { color: var(--teal); }
+  .nav-links { display: flex; gap: 4px; margin: 0 auto; }
+  .nav-links a {
+    text-decoration: none; color: var(--gray-600);
+    font-size: 14px; font-weight: 500;
+    padding: 6px 14px; border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--blue); background: var(--ice); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .btn-ghost {
+    background: none; border: 1.5px solid var(--gray-200);
+    color: var(--gray-800); padding: 8px 18px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+  .btn-primary {
+    background: var(--blue); color: white;
+    border: none; padding: 8px 18px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: var(--navy); }
+  .cart-btn {
+    position: relative; background: var(--ice);
+    border: none; width: 40px; height: 40px; border-radius: 8px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: all 0.2s;
+  }
+  .cart-btn:hover { background: var(--ice); }
+  .cart-badge {
+    position: absolute; top: -4px; right: -4px;
+    background: var(--teal); color: white;
+    width: 18px; height: 18px; border-radius: 50%;
+    font-size: 10px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hamburger { display: none; }
+
+  /* ───── PAGE SYSTEM ───── */
+  .page { display: none; padding-top: 68px; }
+  .page.active { display: block; }
+
+  /* ───── HERO ───── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 55%, #1d6fa8 100%);
+    padding: 96px 32px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(46,125,209,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(11,154,138,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    align-items: center; position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9); border-radius: 100px;
+    padding: 5px 14px; font-size: 12px; font-weight: 500;
+    margin-bottom: 20px; backdrop-filter: blur(8px);
+  }
+  .hero-badge::before { content: '●'; color: var(--accent); font-size: 8px; }
+  .hero h1 {
+    font-size: clamp(40px, 5vw, 64px);
+    color: white; margin-bottom: 20px; line-height: 1.1;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p {
+    color: rgba(255,255,255,0.75); font-size: 17px;
+    line-height: 1.7; max-width: 460px; margin-bottom: 36px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-hero-primary {
+    background: var(--accent); color: var(--navy);
+    border: none; padding: 14px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 4px 20px rgba(0,201,167,0.35);
+  }
+  .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,201,167,0.4); }
+  .btn-hero-ghost {
+    background: rgba(255,255,255,0.1); color: white;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    padding: 14px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+    backdrop-filter: blur(8px);
+  }
+  .btn-hero-ghost:hover { background: rgba(255,255,255,0.18); }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 44px;
+    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px; color: white; line-height: 1;
+  }
+  .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-card-stack { position: relative; width: 360px; height: 360px; }
+  .hero-card {
+    position: absolute; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(16px); border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .hero-card.main {
+    width: 280px; height: 200px; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.12);
+  }
+  .hero-card.sm1 {
+    width: 150px; height: 110px;
+    top: 10px; left: 10px;
+  }
+  .hero-card.sm2 {
+    width: 160px; height: 100px;
+    bottom: 10px; right: 10px;
+  }
+  .product-mock {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .product-mock-icon {
+    font-size: 36px; margin-bottom: 4px;
+  }
+  .product-mock-name {
+    color: white; font-weight: 600; font-size: 14px;
+  }
+  .product-mock-price {
+    color: var(--accent); font-weight: 700; font-size: 18px;
+  }
+  .product-mock-badge {
+    display: inline-block; background: rgba(0,201,167,0.2);
+    color: var(--accent); border-radius: 4px;
+    font-size: 10px; font-weight: 600; padding: 2px 8px;
+  }
+  .mini-card-content { color: rgba(255,255,255,0.8); font-size: 12px; }
+  .mini-card-title { color: white; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+
+  /* ───── TRUST BADGES ───── */
+  .trust-bar {
+    background: var(--gray-100);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 18px 32px;
+  }
+  .trust-bar-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-around;
+    gap: 24px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; color: var(--gray-600);
+  }
+  .trust-item-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: white; display: flex; align-items: center;
+    justify-content: center; font-size: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ───── SECTIONS ───── */
+  section { padding: 72px 32px; }
+  .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(28px, 3.5vw, 42px);
+    color: var(--navy); margin-bottom: 14px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--gray-600);
+    max-width: 560px; line-height: 1.7; margin-bottom: 48px;
+  }
+
+  /* ───── CATEGORIES ───── */
+  .categories-bg { background: var(--gray-100); }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .category-card {
+    background: white; border-radius: var(--radius-lg);
+    padding: 28px 20px; text-align: center;
+    cursor: pointer; transition: all 0.25s;
+    border: 1.5px solid var(--gray-200);
+  }
+  .category-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .category-icon {
+    font-size: 36px; margin-bottom: 14px;
+    display: block;
+  }
+  .category-name {
+    font-weight: 600; color: var(--navy);
+    font-size: 14px; margin-bottom: 4px;
+  }
+  .category-count { font-size: 12px; color: var(--gray-400); }
+
+  /* ───── PRODUCT CARDS ───── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: white; border-radius: var(--radius-lg);
+    border: 1.5px solid var(--gray-200);
+    overflow: hidden; transition: all 0.25s; cursor: pointer;
+  }
+  .product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: transparent; }
+  .product-img-wrap {
+    background: var(--gray-100);
+    height: 200px; display: flex;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    font-size: 64px;
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--teal); color: white;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 4px;
+  }
+  .product-badge.sale { background: var(--danger); }
+  .product-wishlist {
+    position: absolute; top: 10px; right: 10px;
+    background: white; border: none;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px;
+    box-shadow: var(--shadow-sm); transition: all 0.2s;
+  }
+  .product-wishlist:hover { transform: scale(1.1); }
+  .product-info { padding: 18px; }
+  .product-category-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.8px;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .product-name {
+    font-weight: 600; color: var(--navy);
+    font-size: 15px; margin-bottom: 8px; line-height: 1.4;
+  }
+  .product-rating { display: flex; align-items: center; gap: 5px; margin-bottom: 12px; }
+  .stars { color: var(--gold); font-size: 13px; }
+  .rating-count { font-size: 12px; color: var(--gray-400); }
+  .product-pricing { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .price-current { font-size: 20px; font-weight: 700; color: var(--navy); }
+  .price-original { font-size: 14px; color: var(--gray-400); text-decoration: line-through; }
+  .price-discount { font-size: 12px; font-weight: 600; color: var(--teal); }
+  .btn-add-cart {
+    width: 100%; padding: 10px;
+    background: var(--ice); color: var(--blue);
+    border: 1.5px solid var(--blue); border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-add-cart:hover { background: var(--blue); color: white; }
+
+  /* ───── TESTIMONIALS ───── */
+  .testimonials-bg { background: var(--navy); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg); padding: 28px;
+  }
+  .testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
+  .testimonial-text {
+    color: rgba(255,255,255,0.8); font-size: 15px;
+    line-height: 1.7; margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: white;
+    background: linear-gradient(135deg, var(--teal), var(--blue));
+    flex-shrink: 0;
+  }
+  .author-name { color: white; font-weight: 600; font-size: 14px; }
+  .author-role { color: rgba(255,255,255,0.5); font-size: 12px; margin-top: 2px; }
+
+  /* ───── SHOP PAGE ───── */
+  .shop-layout { display: grid; grid-template-columns: 260px 1fr; gap: 32px; }
+  .filter-panel {
+    background: white; border-radius: var(--radius-lg);
+    border: 1.5px solid var(--gray-200);
+    padding: 24px; height: fit-content;
+    position: sticky; top: 88px;
+  }
+  .filter-title { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 16px; }
+  .filter-group { margin-bottom: 24px; }
+  .filter-group-label {
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--gray-400); margin-bottom: 10px;
+  }
+  .filter-option {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0; cursor: pointer;
+    font-size: 14px; color: var(--gray-600);
+    transition: color 0.2s;
+  }
+  .filter-option:hover { color: var(--blue); }
+  .filter-option input { accent-color: var(--blue); }
+  .shop-header {
+    display: flex; align-items: center;
+    justify-content: space-between; margin-bottom: 24px;
+  }
+  .results-count { font-size: 14px; color: var(--gray-600); }
+  .sort-select {
+    border: 1.5px solid var(--gray-200); border-radius: 8px;
+    padding: 8px 14px; font-size: 14px;
+    color: var(--gray-800); cursor: pointer;
+    background: white; font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ───── PRODUCT DETAIL ───── */
+  .product-detail-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 56px; align-items: start;
+  }
+  .product-detail-img-main {
+    background: var(--gray-100); border-radius: var(--radius-lg);
+    height: 400px; display: flex; align-items: center;
+    justify-content: center; font-size: 120px;
+    margin-bottom: 14px;
+  }
+  .product-detail-thumbs { display: flex; gap: 10px; }
+  .product-thumb {
+    width: 72px; height: 72px; background: var(--gray-100);
+    border-radius: var(--radius); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 28px; cursor: pointer;
+    border: 2px solid transparent; transition: all 0.2s;
+  }
+  .product-thumb.active { border-color: var(--blue); background: var(--ice); }
+  .product-detail-category {
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--teal); margin-bottom: 10px;
+  }
+  .product-detail-name {
+    font-size: clamp(22px, 3vw, 32px);
+    color: var(--navy); margin-bottom: 16px;
+  }
+  .product-detail-price-row {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .detail-price { font-size: 36px; font-weight: 700; color: var(--navy); }
+  .detail-orig { font-size: 18px; color: var(--gray-400); text-decoration: line-through; }
+  .detail-discount {
+    background: #e6f9f6; color: var(--teal);
+    border-radius: 6px; padding: 4px 10px;
+    font-size: 13px; font-weight: 600;
+  }
+  .stock-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #e6f9f6; color: var(--teal);
+    border-radius: 6px; padding: 5px 12px;
+    font-size: 13px; font-weight: 500; margin-bottom: 20px;
+  }
+  .stock-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
+  .product-detail-desc {
+    font-size: 15px; color: var(--gray-600);
+    line-height: 1.8; margin-bottom: 24px;
+  }
+  .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  .spec-table td {
+    padding: 10px 14px; font-size: 14px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .spec-table td:first-child { color: var(--gray-400); width: 45%; }
+  .spec-table td:last-child { color: var(--navy); font-weight: 500; }
+  .qty-selector {
+    display: flex; align-items: center; gap: 0;
+    border: 1.5px solid var(--gray-200); border-radius: 8px;
+    overflow: hidden; width: fit-content; margin-bottom: 20px;
+  }
+  .qty-btn {
+    background: none; border: none;
+    width: 38px; height: 38px; cursor: pointer;
+    font-size: 18px; color: var(--gray-600);
+    transition: all 0.2s;
+  }
+  .qty-btn:hover { background: var(--gray-100); color: var(--blue); }
+  .qty-val {
+    width: 48px; text-align: center;
+    font-size: 16px; font-weight: 600;
+    color: var(--navy); border-left: 1.5px solid var(--gray-200);
+    border-right: 1.5px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: center;
+    height: 38px;
+  }
+  .detail-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-buy-now {
+    flex: 1; padding: 14px 24px;
+    background: var(--blue); color: white;
+    border: none; border-radius: 10px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-buy-now:hover { background: var(--navy); }
+  .btn-add-wish {
+    padding: 14px 18px; background: var(--ice);
+    color: var(--blue); border: 1.5px solid var(--blue);
+    border-radius: 10px; cursor: pointer;
+    font-size: 20px; transition: all 0.2s;
+  }
+  .btn-add-wish:hover { background: var(--blue); color: white; }
+  .btn-quote {
+    width: 100%; margin-top: 12px;
+    padding: 12px; background: none;
+    border: 1.5px solid var(--teal); color: var(--teal);
+    border-radius: 10px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-quote:hover { background: var(--mint); }
+  .reviews-section { margin-top: 56px; }
+  .review-card {
+    background: var(--gray-100); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 16px;
+  }
+  .review-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .reviewer-name { font-weight: 600; color: var(--navy); font-size: 14px; }
+  .review-date { font-size: 12px; color: var(--gray-400); }
+  .review-text { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+  /* ───── ABOUT ───── */
+  .about-hero {
+    background: var(--navy); padding: 72px 32px;
+    text-align: center;
+  }
+  .about-hero-inner { max-width: 720px; margin: 0 auto; }
+  .about-hero h1 { color: white; margin-bottom: 16px; }
+  .about-hero p { color: rgba(255,255,255,0.7); font-size: 17px; line-height: 1.8; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: center;
+  }
+  .about-visual {
+    background: var(--ice); border-radius: var(--radius-lg);
+    padding: 48px; text-align: center; font-size: 80px;
+  }
+  .cert-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .cert-card {
+    background: white; border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 28px;
+    text-align: center;
+  }
+  .cert-icon { font-size: 36px; margin-bottom: 12px; }
+  .cert-name { font-weight: 700; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
+  .cert-body { font-size: 13px; color: var(--gray-400); }
+
+  /* ───── CONTACT ───── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .contact-item {
+    display: flex; gap: 14px;
+    align-items: flex-start; margin-bottom: 28px;
+  }
+  .contact-item-icon {
+    width: 44px; height: 44px; background: var(--ice);
+    border-radius: 10px; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-item-label { font-weight: 600; color: var(--navy); font-size: 14px; margin-bottom: 2px; }
+  .contact-item-val { font-size: 14px; color: var(--gray-600); }
+  .map-placeholder {
+    background: var(--gray-100); border-radius: var(--radius-lg);
+    height: 200px; display: flex;
+    align-items: center; justify-content: center;
+    border: 1.5px solid var(--gray-200);
+    margin-top: 24px; font-size: 14px; color: var(--gray-400);
+    flex-direction: column; gap: 8px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--gray-600); margin-bottom: 6px;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; border: 1.5px solid var(--gray-200);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 14px; color: var(--gray-800);
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s; background: white;
+    outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--blue);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .btn-submit {
+    width: 100%; padding: 13px;
+    background: var(--blue); color: white;
+    border: none; border-radius: 10px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    margin-top: 4px;
+  }
+  .btn-submit:hover { background: var(--navy); }
+
+  /* ───── CART ───── */
+  .cart-layout {
+    display: grid; grid-template-columns: 1fr 360px;
+    gap: 32px;
+  }
+  .cart-item {
+    display: flex; gap: 20px;
+    padding: 20px; background: white;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg); margin-bottom: 16px;
+    align-items: center;
+  }
+  .cart-item-img {
+    width: 80px; height: 80px;
+    background: var(--gray-100); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; flex-shrink: 0;
+  }
+  .cart-item-name { font-weight: 600; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
+  .cart-item-meta { font-size: 13px; color: var(--gray-400); margin-bottom: 10px; }
+  .cart-item-price { font-weight: 700; color: var(--navy); font-size: 18px; margin-left: auto; flex-shrink: 0; }
+  .cart-summary {
+    background: white; border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 24px;
+    height: fit-content; position: sticky; top: 88px;
+  }
+  .summary-title { font-weight: 700; color: var(--navy); font-size: 16px; margin-bottom: 20px; }
+  .summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 14px; color: var(--gray-600); margin-bottom: 12px;
+  }
+  .summary-total {
+    display: flex; justify-content: space-between;
+    font-size: 18px; font-weight: 700;
+    color: var(--navy); padding-top: 16px;
+    border-top: 2px solid var(--gray-200); margin-top: 4px;
+  }
+  .payment-options { margin-top: 20px; }
+  .payment-label { font-size: 12px; font-weight: 600; color: var(--gray-400); margin-bottom: 10px; }
+  .payment-method {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border: 1.5px solid var(--gray-200);
+    border-radius: 8px; margin-bottom: 8px; cursor: pointer;
+    font-size: 14px; color: var(--gray-700); transition: all 0.2s;
+  }
+  .payment-method:hover, .payment-method.selected {
+    border-color: var(--blue); background: var(--ice); color: var(--blue);
+  }
+  .payment-method input { accent-color: var(--blue); }
+  .btn-checkout {
+    width: 100%; padding: 14px;
+    background: var(--teal); color: white;
+    border: none; border-radius: 10px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; margin-top: 16px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-checkout:hover { background: #088076; }
+
+  /* ───── AUTH MODAL ───── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(11,31,58,0.6); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: var(--radius-lg);
+    padding: 40px; width: 90%; max-width: 440px;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-close {
+    float: right; background: none; border: none;
+    font-size: 22px; cursor: pointer; color: var(--gray-400);
+    margin-top: -8px; margin-right: -8px;
+  }
+  .modal-title { font-size: 24px; color: var(--navy); margin-bottom: 6px; }
+  .modal-sub { font-size: 14px; color: var(--gray-400); margin-bottom: 28px; }
+  .tab-row { display: flex; gap: 0; margin-bottom: 28px; border-bottom: 2px solid var(--gray-200); }
+  .tab-btn {
+    flex: 1; padding: 10px; background: none; border: none;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    color: var(--gray-400); border-bottom: 2px solid transparent;
+    margin-bottom: -2px; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+  /* ───── LIVE CHAT ───── */
+  .chat-fab {
+    position: fixed; bottom: 28px; right: 28px; z-index: 150;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--teal); color: white;
+    border: none; font-size: 24px; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(11,154,138,0.4);
+    transition: all 0.25s; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .chat-fab:hover { transform: scale(1.08); }
+  .chat-window {
+    display: none; position: fixed;
+    bottom: 96px; right: 28px; z-index: 150;
+    width: 320px; background: white;
+    border-radius: var(--radius-lg); overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1.5px solid var(--gray-200);
+  }
+  .chat-window.open { display: flex; flex-direction: column; }
+  .chat-header {
+    background: var(--navy); padding: 16px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .chat-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--teal); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .chat-agent-name { color: white; font-weight: 600; font-size: 14px; }
+  .chat-status { color: rgba(255,255,255,0.6); font-size: 12px; }
+  .chat-close { margin-left: auto; background: none; border: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 20px; }
+  .chat-body { padding: 16px; height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .chat-msg {
+    max-width: 75%; padding: 10px 14px;
+    border-radius: 12px; font-size: 13px; line-height: 1.5;
+  }
+  .chat-msg.bot {
+    background: var(--gray-100); color: var(--gray-800);
+    align-self: flex-start; border-bottom-left-radius: 4px;
+  }
+  .chat-msg.user {
+    background: var(--blue); color: white;
+    align-self: flex-end; border-bottom-right-radius: 4px;
+  }
+  .chat-footer { display: flex; border-top: 1px solid var(--gray-200); }
+  .chat-input {
+    flex: 1; border: none; padding: 12px 14px;
+    font-size: 14px; outline: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .chat-send {
+    background: var(--blue); color: white;
+    border: none; padding: 0 16px; cursor: pointer;
+    font-size: 18px; transition: all 0.2s;
+  }
+  .chat-send:hover { background: var(--navy); }
+
+  /* ───── FOOTER ───── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.6);
+    padding: 56px 32px 28px;
+  }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand p { font-size: 14px; line-height: 1.8; margin: 14px 0 20px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; transition: all 0.2s;
+    text-decoration: none; color: rgba(255,255,255,0.7);
+  }
+  .social-btn:hover { background: var(--teal); color: white; }
+  .footer-col h4 { color: white; font-size: 14px; font-weight: 600; margin-bottom: 16px; font-family: 'DM Sans', sans-serif; }
+  .footer-col a {
+    display: block; text-decoration: none;
+    color: rgba(255,255,255,0.5); font-size: 13px;
+    margin-bottom: 10px; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px; display: flex;
+    justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+
+  /* ───── TOAST ───── */
+  .toast {
+    position: fixed; bottom: 100px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy); color: white;
+    padding: 12px 24px; border-radius: 100px;
+    font-size: 14px; font-weight: 500;
+    opacity: 0; transition: all 0.3s; z-index: 300;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ───── MISC ───── */
+  .divider { height: 1px; background: var(--gray-200); margin: 0 32px; }
+  .empty-state {
+    text-align: center; padding: 60px 20px;
+    color: var(--gray-400); font-size: 15px;
+  }
+  .empty-state-icon { font-size: 56px; margin-bottom: 16px; }
+  .breadcrumb {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--gray-400);
+    margin-bottom: 32px;
+  }
+  .breadcrumb span { cursor: pointer; }
+  .breadcrumb span:hover { color: var(--blue); }
+  .breadcrumb-sep { color: var(--gray-200); }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger {
+      display: flex; background: none; border: none;
+      font-size: 22px; cursor: pointer; color: var(--gray-600);
+      margin-left: auto;
+    }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .shop-layout { grid-template-columns: 1fr; }
+    .filter-panel { position: static; }
+    .product-detail-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .cart-layout { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 48px 20px; }
+    .hero { padding: 64px 20px 52px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .nav-inner { padding: 0 20px; }
+  }
+
+  /* ───── ANIMATIONS ───── */
+  .fade-in {
+    animation: fadeIn 0.5s ease both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ───── ORDER TRACKING ───── */
+  .tracking-steps {
+    display: flex; gap: 0; margin: 32px 0;
+  }
+  .tracking-step {
+    flex: 1; text-align: center; position: relative;
+  }
+  .tracking-step::before {
+    content: ''; position: absolute;
+    top: 18px; left: 50%; right: -50%;
+    height: 2px; background: var(--gray-200); z-index: 0;
+  }
+  .tracking-step:last-child::before { display: none; }
+  .tracking-step.done::before { background: var(--teal); }
+  .tracking-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gray-200); color: white;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px; font-size: 16px; position: relative; z-index: 1;
+    font-weight: 700;
+  }
+  .tracking-step.done .tracking-dot { background: var(--teal); }
+  .tracking-step.active .tracking-dot { background: var(--blue); box-shadow: 0 0 0 4px var(--ice); }
+  .tracking-step-label { font-size: 12px; color: var(--gray-400); font-weight: 500; }
+  .tracking-step.done .tracking-step-label,
+  .tracking-step.active .tracking-step-label { color: var(--navy); font-weight: 600; }
+
+  .admin-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px; margin-bottom: 40px;
+  }
+  .admin-stat {
+    background: white; border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 24px;
+  }
+  .admin-stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; color: var(--navy);
+  }
+  .admin-stat-label { font-size: 13px; color: var(--gray-400); margin-top: 4px; }
+  .table-wrap {
+    background: white; border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg); overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: var(--gray-100); }
+  th {
+    text-align: left; padding: 12px 16px;
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--gray-400);
+  }
+  td { padding: 14px 16px; font-size: 14px; color: var(--gray-800); border-top: 1px solid var(--gray-200); }
+  .status-pill {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 100px; font-size: 12px; font-weight: 600;
+  }
+  .status-pill.delivered { background: #e6f9f6; color: var(--teal); }
+  .status-pill.processing { background: var(--ice); color: var(--blue); }
+  .status-pill.shipped { background: #fff8e6; color: var(--gold); }
+
+/* =====================================================
+   ADMIN STYLES
+   ===================================================== */
+  :root {
+    --sidebar-w: 240px;
+    --success: #38A169;
+    --warning: #D97706;
+    --gray-50: #F9FAFB;
+  }
+  :root {
+    --navy: #0B1F3A;
+    --blue: #1A4C8B;
+    --sky: #2E7DD1;
+    --teal: #0B9A8A;
+    --mint: #E6F7F5;
+    --ice: #EEF4FC;
+    --white: #FFFFFF;
+    --gray-50: #F9FAFB;
+    --gray-100: #F7F8FA;
+    --gray-200: #E9ECF0;
+    --gray-400: #9BA6B4;
+    --gray-600: #5C6878;
+    --gray-800: #2D3748;
+    --accent: #00C9A7;
+    --danger: #E53E3E;
+    --warning: #D97706;
+    --gold: #D4A843;
+    --success: #38A169;
+    --sidebar-w: 240px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--gray-800); background: var(--gray-100); min-height: 100vh; }
+  h1,h2,h3,h4 { font-family: 'DM Serif Display', serif; line-height: 1.2; }
+
+  /* ── LOGIN SCREEN ── */
+  #loginScreen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    padding: 20px;
+  }
+  .login-box {
+    background: white; border-radius: 20px; padding: 48px 40px;
+    width: 100%; max-width: 420px;
+    box-shadow: 0 24px 60px rgba(11,31,58,0.3);
+  }
+  .login-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .logo-icon { width: 38px; height: 38px; background: var(--blue); border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon::before { content: '+'; color: white; font-size: 24px; font-weight: 300; line-height: 1; }
+  .logo-text { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); }
+  .logo-text span { color: var(--teal); }
+  .login-admin-badge {
+    display: inline-block; background: #FEF3C7; color: var(--warning);
+    font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
+    letter-spacing: 0.5px; margin-bottom: 28px;
+  }
+  .login-title { font-size: 26px; color: var(--navy); margin-bottom: 6px; }
+  .login-sub { font-size: 14px; color: var(--gray-600); margin-bottom: 28px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 6px; }
+  .form-input {
+    width: 100%; border: 1.5px solid var(--gray-200); border-radius: 9px;
+    padding: 11px 14px; font-size: 14px; color: var(--gray-800);
+    font-family: 'DM Sans'; outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--blue); }
+  .btn-login {
+    width: 100%; padding: 13px; background: var(--blue); color: white;
+    border: none; border-radius: 10px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans'; transition: all 0.2s; margin-top: 6px;
+  }
+  .btn-login:hover { background: var(--navy); }
+  .login-note { text-align: center; font-size: 12px; color: var(--gray-400); margin-top: 20px; }
+  .login-error { background: #FEE2E2; color: var(--danger); font-size: 13px; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; display: none; }
+
+  /* ── ADMIN LAYOUT ── */
+  #adminApp { display: none; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-w); background: var(--navy);
+    display: flex; flex-direction: column; z-index: 50;
+    overflow-y: auto;
+  }
+  .sidebar-logo {
+    display: flex; align-items: center; gap: 10px;
+    padding: 22px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+  .sidebar-logo .logo-icon { background: rgba(255,255,255,0.15); }
+  .sidebar-logo .logo-icon::before { color: var(--accent); }
+  .sidebar-logo .logo-text { color: white; font-size: 18px; }
+  .sidebar-logo .logo-text span { color: var(--accent); }
+  .sidebar-admin-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.4); text-transform: uppercase;
+    padding: 20px 20px 8px;
+  }
+  .sidebar-nav { flex: 1; padding: 4px 12px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 8px; cursor: pointer;
+    color: rgba(255,255,255,0.65); font-size: 14px; font-weight: 500;
+    transition: all 0.15s; margin-bottom: 2px; text-decoration: none;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.07); color: white; }
+  .nav-item.active { background: rgba(255,255,255,0.12); color: white; }
+  .nav-item .nav-icon { font-size: 17px; width: 22px; text-align: center; }
+  .nav-badge {
+    margin-left: auto; background: var(--accent); color: var(--navy);
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 100px;
+  }
+  .sidebar-section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.3); text-transform: uppercase;
+    padding: 16px 12px 6px;
+  }
+  .sidebar-footer {
+    padding: 16px 12px; border-top: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+  .admin-user {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+  }
+  .admin-avatar {
+    width: 34px; height: 34px; background: var(--teal);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .admin-name { font-size: 13px; font-weight: 600; color: white; }
+  .admin-role { font-size: 11px; color: rgba(255,255,255,0.4); }
+  .btn-logout {
+    width: 100%; margin-top: 10px; padding: 9px;
+    background: rgba(229,62,62,0.15); color: #FC8181;
+    border: 1px solid rgba(229,62,62,0.2); border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'DM Sans';
+    transition: all 0.2s;
+  }
+  .btn-logout:hover { background: rgba(229,62,62,0.25); }
+
+  /* Main area */
+  .main { margin-left: var(--sidebar-w); min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* Topbar */
+  .topbar {
+    background: white; border-bottom: 1px solid var(--gray-200);
+    padding: 0 32px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 40;
+  }
+  .topbar-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--navy); }
+  .topbar-right { display: flex; align-items: center; gap: 14px; }
+  .topbar-btn {
+    background: none; border: 1.5px solid var(--gray-200); color: var(--gray-800);
+    padding: 7px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans'; transition: all 0.2s;
+  }
+  .topbar-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .btn-primary {
+    background: var(--blue); color: white; border: none;
+    padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans'; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--navy); }
+  .btn-danger {
+    background: var(--danger); color: white; border: none;
+    padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans'; transition: all 0.2s;
+  }
+  .btn-danger:hover { background: #c53030; }
+
+  /* Content */
+  .content { padding: 32px; flex: 1; }
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  /* Stat cards */
+  .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-bottom: 28px; }
+  .stat-card {
+    background: white; border: 1.5px solid var(--gray-200);
+    border-radius: 14px; padding: 22px 24px;
+  }
+  .stat-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .stat-val { font-family: 'DM Serif Display', serif; font-size: 30px; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 13px; color: var(--gray-400); }
+  .stat-change { font-size: 12px; font-weight: 600; margin-top: 8px; }
+  .stat-change.up { color: var(--success); }
+  .stat-change.down { color: var(--danger); }
+
+  /* Tables */
+  .table-card { background: white; border: 1.5px solid var(--gray-200); border-radius: 14px; overflow: hidden; }
+  .table-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 24px; border-bottom: 1px solid var(--gray-200);
+  }
+  .table-card-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--navy); }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--gray-50); color: var(--gray-400); font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 12px 20px; text-align: left; border-bottom: 1px solid var(--gray-200); }
+  td { padding: 14px 20px; font-size: 14px; color: var(--gray-800); border-bottom: 1px solid var(--gray-200); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--gray-50); }
+
+  /* Status pills */
+  .status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+  .status-pill::before { content: '●'; font-size: 7px; }
+  .status-pill.delivered { background: #e6f9f6; color: var(--teal); }
+  .status-pill.processing { background: var(--ice); color: var(--blue); }
+  .status-pill.shipped { background: #fff8e6; color: var(--warning); }
+  .status-pill.cancelled { background: #FEE2E2; color: var(--danger); }
+  .status-pill.active { background: #e6f9f6; color: var(--teal); }
+  .status-pill.inactive { background: var(--gray-100); color: var(--gray-400); }
+  .status-pill.low { background: #FEF3C7; color: var(--warning); }
+
+  /* Search & filter bar */
+  .search-bar {
+    display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1; min-width: 200px; border: 1.5px solid var(--gray-200);
+    border-radius: 9px; padding: 10px 14px; font-size: 14px;
+    color: var(--gray-800); font-family: 'DM Sans'; outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--blue); }
+  .filter-select {
+    border: 1.5px solid var(--gray-200); border-radius: 9px;
+    padding: 10px 14px; font-size: 14px; color: var(--gray-800);
+    font-family: 'DM Sans'; outline: none; cursor: pointer;
+    background: white;
+  }
+
+  /* Product form modal */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(11,31,58,0.55); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 16px; padding: 36px;
+    width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(11,31,58,0.25);
+  }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .modal-title { font-size: 22px; color: var(--navy); }
+  .modal-close { background: var(--gray-100); border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; color: var(--gray-600); transition: all 0.2s; }
+  .modal-close:hover { background: var(--gray-200); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { margin-bottom: 16px; }
+  .form-select-full, .form-textarea {
+    width: 100%; border: 1.5px solid var(--gray-200); border-radius: 9px;
+    padding: 11px 14px; font-size: 14px; color: var(--gray-800);
+    font-family: 'DM Sans'; outline: none; transition: border-color 0.2s; background: white;
+  }
+  .form-select-full:focus, .form-textarea:focus { border-color: var(--blue); }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .modal-actions { display: flex; gap: 12px; margin-top: 8px; }
+  .btn-cancel { flex: 1; padding: 12px; background: var(--gray-100); color: var(--gray-800); border: none; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'DM Sans'; transition: all 0.2s; }
+  .btn-cancel:hover { background: var(--gray-200); }
+  .btn-save { flex: 2; padding: 12px; background: var(--blue); color: white; border: none; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'DM Sans'; transition: all 0.2s; }
+  .btn-save:hover { background: var(--navy); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--navy); color: white; padding: 12px 24px;
+    border-radius: 10px; font-size: 14px; z-index: 999;
+    opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Two column grid */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .full-col { grid-column: 1 / -1; }
+
+  /* Chart placeholder */
+  .chart-box {
+    background: white; border: 1.5px solid var(--gray-200); border-radius: 14px; padding: 24px;
+  }
+  .chart-label { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--navy); margin-bottom: 4px; }
+  .chart-sub { font-size: 13px; color: var(--gray-400); margin-bottom: 20px; }
+  .mini-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .mini-bar-label { font-size: 12px; color: var(--gray-600); width: 80px; flex-shrink: 0; text-align: right; }
+  .mini-bar-track { flex: 1; background: var(--gray-100); border-radius: 100px; height: 10px; }
+  .mini-bar-fill { background: var(--blue); height: 10px; border-radius: 100px; transition: width 1s ease; }
+  .mini-bar-val { font-size: 12px; font-weight: 700; color: var(--navy); width: 48px; }
+
+  /* Product image cell */
+  .prod-img-cell { display: flex; align-items: center; gap: 12px; }
+  .prod-thumb { width: 40px; height: 40px; background: var(--gray-100); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .prod-name-cell { font-weight: 600; font-size: 14px; color: var(--navy); }
+  .prod-sku { font-size: 11px; color: var(--gray-400); }
+
+  /* Action icon buttons */
+  .icon-btn { background: none; border: 1.5px solid var(--gray-200); border-radius: 7px; width: 32px; height: 32px; cursor: pointer; font-size: 15px; transition: all 0.15s; }
+  .icon-btn:hover { border-color: var(--blue); background: var(--ice); }
+  .icon-btn.del:hover { border-color: var(--danger); background: #FEE2E2; }
+  .action-group { display: flex; gap: 6px; }
+
+  @media(max-width: 900px) {
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+  }
+/* ===================================================
+   ADMIN ROUTE — hidden from customers
+   =================================================== */
+  /* Admin pages only show when #/admin route is active */
+  #adminLoginScreen { display: none; }
+  #adminApp { display: none; }
+  
+  /* When admin mode active, hide customer site */
+  body.admin-mode #customerSite { display: none; }
+  body.admin-mode #adminLoginScreen,
+  body.admin-mode #adminApp { display: block; }
+  body.admin-mode .chat-fab,
+  body.admin-mode .toast { display: none; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     CUSTOMER SITE (visible to everyone)
+═══════════════════════════════════════ -->
+<div id="customerSite">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <div class="logo-icon"></div>
+      <span class="logo-text">Neuro<span>Fitt</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#" class="active" onclick="showPage('home');setActive(this)">Home</a>
+      <a href="#" onclick="showPage('shop');setActive(this)">Shop</a>
+      <a href="#" onclick="showPage('about');setActive(this)">About Us</a>
+      <a href="#" onclick="showPage('contact');setActive(this)">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="openModal('login')">Login</button>
+      <button class="btn-primary" onclick="openModal('signup')">Sign Up</button>
+      <button class="cart-btn" onclick="showPage('cart')">
+        🛒
+        <span class="cart-badge" id="cartBadge">3</span>
+      </button>
+      <button class="hamburger" onclick="toggleMobile()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════ HOME PAGE ═══════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-content fade-in">
+        <div class="hero-badge">Trusted by 5,000+ Healthcare Institutions</div>
+        <h1>Precision<br><em>You Can Trust</em></h1>
+        <p>Premium surgical instruments, diagnostic equipment, and medical supplies — certified, reliable, and delivered fast to hospitals, clinics, and healthcare professionals across India.</p>
+        <div class="hero-actions">
+          <button class="btn-hero-primary" onclick="showPage('shop')">Explore Products</button>
+          <button class="btn-hero-ghost" onclick="showPage('contact')">Request a Quote →</button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">5K+</div>
+            <div class="hero-stat-label">Institutions Served</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">12K+</div>
+            <div class="hero-stat-label">Products Available</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">99.4%</div>
+            <div class="hero-stat-label">Quality Compliance</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="hero-card sm1">
+            <div class="mini-card-content">
+              <div class="mini-card-title">✅ ISO 13485 Certified</div>
+              Meets international medical device quality standards.
+            </div>
+          </div>
+          <div class="hero-card main">
+            <div class="product-mock">
+              <span class="product-mock-icon">🔬</span>
+              <span class="product-mock-name">Laparoscopic Trocar Set</span>
+              <span class="product-mock-price">₹4,250</span>
+              <span class="product-mock-badge">IN STOCK</span>
+            </div>
+          </div>
+          <div class="hero-card sm2">
+            <div class="mini-card-content">
+              <div class="mini-card-title">🚚 48-hr Delivery</div>
+              Pan-India express shipping.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item"><div class="trust-item-icon">🏅</div>ISO 13485 Certified</div>
+      <div class="trust-item"><div class="trust-item-icon">🔬</div>Quality Tested Products</div>
+      <div class="trust-item"><div class="trust-item-icon">🚚</div>48-Hr Express Delivery</div>
+      <div class="trust-item"><div class="trust-item-icon">🔒</div>Secure Payments</div>
+      <div class="trust-item"><div class="trust-item-icon">↩️</div>Easy Returns</div>
+      <div class="trust-item"><div class="trust-item-icon">📞</div>24/7 Support</div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section class="categories-bg">
+    <div class="section-inner">
+      <div class="section-label">Browse By Category</div>
+      <h2 class="section-title">Everything Healthcare Needs</h2>
+      <p class="section-sub">From the operating theatre to the diagnostic lab — find certified medical products across all specialties.</p>
+      <div class="categories-grid">
+        <div class="category-card" onclick="showPage('shop')">
+          <span class="category-icon">🔪</span>
+          <div class="category-name">Surgical Instruments</div>
+          <div class="category-count">480+ products</div>
+        </div>
+        <div class="category-card" onclick="showPage('shop')">
+          <span class="category-icon">🩺</span>
+          <div class="category-name">Diagnostic Equipment</div>
+          <div class="category-count">320+ products</div>
+        </div>
+        <div class="category-card" onclick="showPage('shop')">
+          <span class="category-icon">🩹</span>
+          <div class="category-name">Disposable Supplies</div>
+          <div class="category-count">650+ products</div>
+        </div>
+        <div class="category-card" onclick="showPage('shop')">
+          <span class="category-icon">💉</span>
+          <div class="category-name">Injection & Infusion</div>
+          <div class="category-count">210+ products</div>
+        </div>
+        <div class="category-card" onclick="showPage('shop')">
+          <span class="category-icon">🛏️</span>
+          <div class="category-name">Hospital Furniture</div>
+          <div class="category-count">180+ products</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">Top Picks</div>
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-sub">Best-selling, certified products trusted by leading hospitals and clinics nationwide.</p>
+      <div class="products-grid">
+        <div class="product-card" onclick="showPage('product')">
+          <div class="product-img-wrap">🔬<span class="product-badge">BESTSELLER</span><button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div>
+          <div class="product-info">
+            <div class="product-category-tag">Surgical Instruments</div>
+            <div class="product-name">Laparoscopic Trocar Set (5mm/10mm)</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(128)</span></div>
+            <div class="product-pricing">
+              <span class="price-current">₹4,250</span>
+              <span class="price-original">₹5,000</span>
+              <span class="price-discount">15% OFF</span>
+            </div>
+            <button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card" onclick="showPage('product')">
+          <div class="product-img-wrap">🩺<span class="product-badge sale">SALE</span><button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div>
+          <div class="product-info">
+            <div class="product-category-tag">Diagnostic Equipment</div>
+            <div class="product-name">Digital Stethoscope Pro HD</div>
+            <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(94)</span></div>
+            <div class="product-pricing">
+              <span class="price-current">₹2,899</span>
+              <span class="price-original">₹3,500</span>
+              <span class="price-discount">17% OFF</span>
+            </div>
+            <button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card" onclick="showPage('product')">
+          <div class="product-img-wrap">💊<button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div>
+          <div class="product-info">
+            <div class="product-category-tag">Disposable Supplies</div>
+            <div class="product-name">Sterile Surgical Gloves — Box of 100</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(312)</span></div>
+            <div class="product-pricing">
+              <span class="price-current">₹680</span>
+              <span class="price-original">₹799</span>
+              <span class="price-discount">15% OFF</span>
+            </div>
+            <button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card" onclick="showPage('product')">
+          <div class="product-img-wrap">🔭<span class="product-badge">NEW</span><button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div>
+          <div class="product-info">
+            <div class="product-category-tag">Diagnostic Equipment</div>
+            <div class="product-name">Portable Pulse Oximeter SpO2</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(67)</span></div>
+            <div class="product-pricing">
+              <span class="price-current">₹1,199</span>
+              <span class="price-original">₹1,450</span>
+              <span class="price-discount">17% OFF</span>
+            </div>
+            <button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-bg">
+    <div class="section-inner">
+      <div class="section-label" style="color:var(--accent)">What Professionals Say</div>
+      <h2 class="section-title" style="color:white">Trusted by Leading Healthcare Providers</h2>
+      <p class="section-sub" style="margin-bottom:40px">Real feedback from doctors, hospital procurement teams, and distributors who depend on NeuroFitt every day.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"NeuroFitt's surgical instrument sets have been an integral part of our OT for the past 2 years. The quality is consistently exceptional and delivery is always on time."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AK</div>
+            <div>
+              <div class="author-name">Dr. Arjun Khanna</div>
+              <div class="author-role">Senior Surgeon, AIIMS Delhi</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"We've been sourcing disposables for our 200-bed hospital through NeuroFitt. The bulk pricing is unbeatable and documentation for quality compliance is flawless."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PS</div>
+            <div>
+              <div class="author-name">Priya Sharma</div>
+              <div class="author-role">Procurement Head, Manipal Hospital</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"As a medical distributor, I need reliable stock. NeuroFitt's inventory management, fast dispatch, and credit terms are exactly what growing distributors need."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RV</div>
+            <div>
+              <div class="author-name">Rahul Verma</div>
+              <div class="author-role">MD, HealthFirst Distributors, Mumbai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="background:var(--ice)">
+    <div class="section-inner" style="text-align:center">
+      <div class="section-label">For Hospitals & Institutions</div>
+      <h2 class="section-title" style="max-width:600px;margin:0 auto 16px">Need Bulk Orders? Let's Talk.</h2>
+      <p style="color:var(--gray-600);font-size:16px;max-width:500px;margin:0 auto 32px;line-height:1.7">We offer custom pricing, dedicated account managers, and NET-30 credit terms for qualified healthcare institutions.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-hero-primary" style="background:var(--blue);color:white;box-shadow:none" onclick="showPage('contact')">Request Bulk Quote</button>
+        <button class="btn-ghost" onclick="showPage('contact')">Talk to Sales Team</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#" onclick="showPage('home')" style="text-decoration:none">
+            <div class="logo-icon"></div>
+            <span class="logo-text" style="color:white">Neuro<span>Fitt</span></span>
+          </a>
+          <p>India's most trusted B2B platform for certified surgical and medical products. Serving hospitals, clinics, and distributors since 2015.</p>
+          <div class="footer-social">
+            <a class="social-btn" href="#">🔗</a>
+            <a class="social-btn" href="#">📘</a>
+            <a class="social-btn" href="#">🐦</a>
+            <a class="social-btn" href="#">📸</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('shop')">Shop</a>
+          <a href="#" onclick="showPage('about')">About Us</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <a href="#" onclick="showPage('shop')">Surgical Instruments</a>
+          <a href="#" onclick="showPage('shop')">Diagnostic Equipment</a>
+          <a href="#" onclick="showPage('shop')">Disposable Supplies</a>
+          <a href="#" onclick="showPage('shop')">Injection & Infusion</a>
+          <a href="#" onclick="showPage('shop')">Hospital Furniture</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Track Order</a>
+          <a href="#">Bulk Orders</a>
+          <a href="#">Returns Policy</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 NeuroFitt Surgical Pvt. Ltd. All rights reserved.</span>
+        <span>🔒 PCI-DSS Compliant · ISO 13485 Certified</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ═══════ SHOP PAGE ═══════ -->
+<div class="page" id="page-shop">
+  <section>
+    <div class="section-inner">
+      <div class="breadcrumb">
+        <span onclick="showPage('home')">Home</span>
+        <span class="breadcrumb-sep">›</span>
+        <span>Shop</span>
+      </div>
+      <h2 class="section-title">Medical Products Catalogue</h2>
+      <div class="shop-layout" style="margin-top:32px">
+        <!-- Filters -->
+        <div class="filter-panel">
+          <div class="filter-title">🎛️ Filter Products</div>
+          <div class="filter-group">
+            <div class="filter-group-label">Category</div>
+            <label class="filter-option"><input type="checkbox" checked> Surgical Instruments</label>
+            <label class="filter-option"><input type="checkbox"> Diagnostic Equipment</label>
+            <label class="filter-option"><input type="checkbox"> Disposable Supplies</label>
+            <label class="filter-option"><input type="checkbox"> Injection & Infusion</label>
+            <label class="filter-option"><input type="checkbox"> Hospital Furniture</label>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-label">Price Range</div>
+            <label class="filter-option"><input type="radio" name="price"> Under ₹500</label>
+            <label class="filter-option"><input type="radio" name="price" checked> ₹500 – ₹2,000</label>
+            <label class="filter-option"><input type="radio" name="price"> ₹2,000 – ₹10,000</label>
+            <label class="filter-option"><input type="radio" name="price"> Above ₹10,000</label>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-label">Brand</div>
+            <label class="filter-option"><input type="checkbox" checked> NeuroFitt Originals</label>
+            <label class="filter-option"><input type="checkbox"> B.Braun</label>
+            <label class="filter-option"><input type="checkbox"> Johnson & Johnson</label>
+            <label class="filter-option"><input type="checkbox"> Stryker</label>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-label">Certification</div>
+            <label class="filter-option"><input type="checkbox" checked> ISO 13485</label>
+            <label class="filter-option"><input type="checkbox"> CE Marked</label>
+            <label class="filter-option"><input type="checkbox"> FDA Approved</label>
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:8px">Apply Filters</button>
+          <button class="btn-ghost" style="width:100%;margin-top:8px">Reset</button>
+        </div>
+        <!-- Products -->
+        <div>
+          <div class="shop-header">
+            <span class="results-count">Showing <strong>48</strong> of 1,240 products</span>
+            <select class="sort-select">
+              <option>Sort: Popularity</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Newest First</option>
+              <option>Top Rated</option>
+            </select>
+          </div>
+          <div class="products-grid">
+            <div class="product-card" onclick="showPage('product')"><div class="product-img-wrap">🔬<span class="product-badge">BESTSELLER</span><button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div><div class="product-info"><div class="product-category-tag">Surgical Instruments</div><div class="product-name">Laparoscopic Trocar Set</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(128)</span></div><div class="product-pricing"><span class="price-current">₹4,250</span><span class="price-original">₹5,000</span><span class="price-discount">15% OFF</span></div><button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button></div></div>
+            <div class="product-card" onclick="showPage('product')"><div class="product-img-wrap">🩺<button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div><div class="product-info"><div class="product-category-tag">Diagnostic</div><div class="product-name">Digital Stethoscope Pro HD</div><div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(94)</span></div><div class="product-pricing"><span class="price-current">₹2,899</span><span class="price-original">₹3,500</span><span class="price-discount">17% OFF</span></div><button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button></div></div>
+            <div class="product-card" onclick="showPage('product')"><div class="product-img-wrap">💊<button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div><div class="product-info"><div class="product-category-tag">Disposable</div><div class="product-name">Sterile Surgical Gloves — Box 100</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(312)</span></div><div class="product-pricing"><span class="price-current">₹680</span><span class="price-original">₹799</span><span class="price-discount">15% OFF</span></div><button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button></div></div>
+            <div class="product-card" onclick="showPage('product')"><div class="product-img-wrap">🩻<button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div><div class="product-info"><div class="product-category-tag">Diagnostic</div><div class="product-name">Digital BP Monitor Arm Cuff</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(201)</span></div><div class="product-pricing"><span class="price-current">₹1,850</span><span class="price-original">₹2,200</span><span class="price-discount">16% OFF</span></div><button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button></div></div>
+            <div class="product-card" onclick="showPage('product')"><div class="product-img-wrap">🔭<span class="product-badge">NEW</span><button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div><div class="product-info"><div class="product-category-tag">Diagnostic</div><div class="product-name">Portable Pulse Oximeter SpO2</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(67)</span></div><div class="product-pricing"><span class="price-current">₹1,199</span><span class="price-original">₹1,450</span><span class="price-discount">17% OFF</span></div><button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button></div></div>
+            <div class="product-card" onclick="showPage('product')"><div class="product-img-wrap">🩹<button class="product-wishlist" onclick="event.stopPropagation();toggleWish(this)">🤍</button></div><div class="product-info"><div class="product-category-tag">Disposable</div><div class="product-name">Wound Dressing Kit — Sterile</div><div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(89)</span></div><div class="product-pricing"><span class="price-current">₹340</span><span class="price-original">₹420</span><span class="price-discount">19% OFF</span></div><button class="btn-add-cart" onclick="event.stopPropagation();addToCart()">Add to Cart</button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ PRODUCT DETAIL PAGE ═══════ -->
+<div class="page" id="page-product">
+  <section>
+    <div class="section-inner">
+      <div class="breadcrumb">
+        <span onclick="showPage('home')">Home</span>
+        <span class="breadcrumb-sep">›</span>
+        <span onclick="showPage('shop')">Shop</span>
+        <span class="breadcrumb-sep">›</span>
+        <span>Laparoscopic Trocar Set</span>
+      </div>
+      <div class="product-detail-grid">
+        <div>
+          <div class="product-detail-img-main">🔬</div>
+          <div class="product-detail-thumbs">
+            <div class="product-thumb active">🔬</div>
+            <div class="product-thumb">📦</div>
+            <div class="product-thumb">📋</div>
+            <div class="product-thumb">✅</div>
+          </div>
+        </div>
+        <div class="product-detail-info">
+          <div class="product-detail-category">Surgical Instruments · NeuroFitt Originals</div>
+          <h1 class="product-detail-name">Laparoscopic Trocar Set (5mm / 10mm) — Stainless Steel</h1>
+          <div class="product-detail-price-row">
+            <span class="detail-price">₹4,250</span>
+            <span class="detail-orig">₹5,000</span>
+            <span class="detail-discount">Save 15%</span>
+          </div>
+          <div class="product-rating" style="margin-bottom:16px">
+            <span class="stars" style="font-size:16px">★★★★★</span>
+            <span style="font-size:13px;color:var(--gray-600);font-weight:500">4.8 / 5</span>
+            <span style="font-size:13px;color:var(--gray-400)">(128 reviews)</span>
+          </div>
+          <div class="stock-badge"><span class="stock-dot"></span>In Stock — Ships in 24 hours</div>
+          <p class="product-detail-desc">Precision-engineered laparoscopic trocar set manufactured from medical-grade 316L stainless steel. Designed for minimal invasive surgical procedures with sharp tip penetration, smooth valve mechanism, and full compatibility with standard laparoscopic instruments.</p>
+          <table class="spec-table">
+            <tr><td>Material</td><td>316L Medical-Grade Stainless Steel</td></tr>
+            <tr><td>Sizes Included</td><td>5mm × 2, 10mm × 1, 12mm × 1</td></tr>
+            <tr><td>Sterilization</td><td>Autoclave Compatible (134°C)</td></tr>
+            <tr><td>Certification</td><td>ISO 13485 · CE Marked</td></tr>
+            <tr><td>Reusability</td><td>Reusable (Min. 50 cycles)</td></tr>
+          </table>
+          <div class="qty-selector">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <div class="qty-val" id="qtyVal">1</div>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+          <div class="detail-actions">
+            <button class="btn-buy-now">Buy Now</button>
+            <button class="btn-add-wish" onclick="toggleWishPage(this)">🤍</button>
+          </div>
+          <button class="btn-add-cart" style="margin-top:12px;padding:13px" onclick="addToCart()">+ Add to Cart</button>
+          <button class="btn-quote">📋 Request Bulk Quote (for institutions)</button>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="reviews-section">
+        <h3 style="color:var(--navy);margin-bottom:24px;font-size:24px">Customer Reviews</h3>
+        <div class="review-card">
+          <div class="review-header">
+            <span class="reviewer-name">Dr. Vikram Malhotra — AIIMS Delhi</span>
+            <span class="review-date">Dec 2024</span>
+          </div>
+          <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+          <p class="review-text">Outstanding build quality. The valve mechanism is tight with zero gas leakage. We've used this set for 30+ procedures and it's still performing like new. Highly recommended for laparoscopic teams.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <span class="reviewer-name">Purchasing Dept. — Fortis Hospital Gurugram</span>
+            <span class="review-date">Nov 2024</span>
+          </div>
+          <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+          <p class="review-text">Ordered 20 sets for our OT. All arrived in sterile packaging, well within delivery SLA. The ISO documentation was provided without any request. Will be placing repeat orders quarterly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ ABOUT PAGE ═══════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-inner">
+      <div class="section-label" style="color:var(--accent);text-align:center">Our Mission</div>
+      <h1>Healthcare Starts with <em style="color:var(--accent);font-style:normal">Quality</em></h1>
+      <p>NeuroFitt was founded with a single belief — every patient deserves care supported by instruments and supplies that meet the highest global standards. We bridge the gap between world-class medical manufacturing and India's healthcare institutions.</p>
+    </div>
+  </div>
+  <section>
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <div class="section-label">Who We Are</div>
+          <h2 class="section-title" style="margin-bottom:16px">A Decade of Medical Excellence</h2>
+          <p style="color:var(--gray-600);font-size:15px;line-height:1.9;margin-bottom:16px">Founded in 2015, NeuroFitt Surgical Pvt. Ltd. has grown from a small instrument distributor to India's most trusted medical B2B platform — serving over 5,000 hospitals, clinics, and healthcare distributors across 28 states.</p>
+          <p style="color:var(--gray-600);font-size:15px;line-height:1.9;margin-bottom:28px">Our team of 200+ professionals — including quality engineers, medical advisors, and logistics specialists — works every day to ensure that every product leaving our warehouse meets the strictest international standards.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div style="background:var(--ice);padding:20px;border-radius:var(--radius)"><div style="font-size:28px;font-weight:700;color:var(--blue)">5,000+</div><div style="font-size:13px;color:var(--gray-600)">Healthcare Institutions</div></div>
+            <div style="background:var(--mint);padding:20px;border-radius:var(--radius)"><div style="font-size:28px;font-weight:700;color:var(--teal)">12,000+</div><div style="font-size:13px;color:var(--gray-600)">Products Available</div></div>
+            <div style="background:var(--ice);padding:20px;border-radius:var(--radius)"><div style="font-size:28px;font-weight:700;color:var(--blue)">28</div><div style="font-size:13px;color:var(--gray-600)">States Served</div></div>
+            <div style="background:var(--mint);padding:20px;border-radius:var(--radius)"><div style="font-size:28px;font-weight:700;color:var(--teal)">99.4%</div><div style="font-size:13px;color:var(--gray-600)">Quality Compliance Rate</div></div>
+          </div>
+        </div>
+        <div class="about-visual">
+          🏥<br><span style="font-size:16px;font-weight:600;color:var(--navy);margin-top:12px;display:block">NeuroFitt HQ, New Delhi</span>
+          <span style="font-size:13px;color:var(--gray-400)">Established 2015</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--gray-100)">
+    <div class="section-inner">
+      <div class="section-label">Our Credentials</div>
+      <h2 class="section-title">Certifications & Quality Standards</h2>
+      <p class="section-sub">Every product and process at NeuroFitt adheres to the most rigorous international medical device and quality standards.</p>
+      <div class="cert-grid">
+        <div class="cert-card"><div class="cert-icon">🏅</div><div class="cert-name">ISO 13485:2016</div><div class="cert-body">Medical Device Quality Management</div></div>
+        <div class="cert-card"><div class="cert-icon">🇪🇺</div><div class="cert-name">CE Marking</div><div class="cert-body">European Conformity Certified</div></div>
+        <div class="cert-card"><div class="cert-icon">🇺🇸</div><div class="cert-name">FDA Registered</div><div class="cert-body">US FDA Device Registration</div></div>
+        <div class="cert-card"><div class="cert-icon">🔬</div><div class="cert-name">CDSCO Approved</div><div class="cert-body">India Central Drugs Authority</div></div>
+        <div class="cert-card"><div class="cert-icon">♻️</div><div class="cert-name">GMP Certified</div><div class="cert-body">Good Manufacturing Practices</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ CONTACT PAGE ═══════ -->
+<div class="page" id="page-contact">
+  <section>
+    <div class="section-inner">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">We're Here to Help</h2>
+      <p class="section-sub">Reach out for product inquiries, bulk orders, institution partnerships, or any support needs.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Registered Office</div>
+              <div class="contact-item-val">NeuroFitt Surgical Pvt. Ltd.<br>Plot 45, Sector 18, Gurugram<br>Haryana — 122015, India</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Phone & WhatsApp</div>
+              <div class="contact-item-val">+91 98765 43210<br>+91 11 4567 8900 (Office)</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2c5f4d40495f6c4149484f435e495f595e4b454f4d40024542">[email&#160;protected]</a><br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="94e7e1e4e4fbe6e0d4f9f1f0f7fbe6f1e7e1e6f3fdf7f5f8bafdfa">[email&#160;protected]</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <div class="contact-item-label">Business Hours</div>
+              <div class="contact-item-val">Mon – Sat: 9:00 AM – 6:00 PM IST<br>Emergency Helpline: 24/7</div>
+            </div>
+          </div>
+          <div class="map-placeholder">
+            <span style="font-size:36px">🗺️</span>
+            <span>Google Maps — Gurugram, Haryana</span>
+            <span style="font-size:12px">(Maps integration via Google Maps API)</span>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3 style="color:var(--navy);margin-bottom:24px">Send Us a Message</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" placeholder="Dr. Arjun">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" placeholder="Sharma">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="doctor@hospital.in">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type of Inquiry</label>
+            <select class="form-select">
+              <option>Product Inquiry</option>
+              <option>Bulk / Institution Order</option>
+              <option>Request a Quote</option>
+              <option>Technical Support</option>
+              <option>Partnership / Distribution</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Please describe your requirement in detail..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="submitContact()">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ CART PAGE ═══════ -->
+<div class="page" id="page-cart">
+  <section>
+    <div class="section-inner">
+      <div class="breadcrumb">
+        <span onclick="showPage('home')">Home</span>
+        <span class="breadcrumb-sep">›</span>
+        <span>Cart</span>
+      </div>
+      <h2 class="section-title" style="margin-bottom:32px">Your Cart <span style="font-size:18px;color:var(--gray-400);font-family:'DM Sans',sans-serif;font-weight:400">(3 items)</span></h2>
+      <div class="cart-layout">
+        <div class="cart-items">
+          <div class="cart-item">
+            <div class="cart-item-img">🔬</div>
+            <div>
+              <div class="cart-item-name">Laparoscopic Trocar Set (5mm/10mm)</div>
+              <div class="cart-item-meta">Surgical Instruments · NeuroFitt Originals</div>
+              <div class="qty-selector" style="transform:scale(0.9);transform-origin:left">
+                <button class="qty-btn" onclick="changeQty2(-1,'q1','p1',4250)">−</button>
+                <div class="qty-val" id="q1">2</div>
+                <button class="qty-btn" onclick="changeQty2(1,'q1','p1',4250)">+</button>
+              </div>
+            </div>
+            <div class="cart-item-price" id="p1">₹8,500</div>
+          </div>
+          <div class="cart-item">
+            <div class="cart-item-img">🩺</div>
+            <div>
+              <div class="cart-item-name">Digital Stethoscope Pro HD</div>
+              <div class="cart-item-meta">Diagnostic Equipment · NeuroFitt Originals</div>
+              <div class="qty-selector" style="transform:scale(0.9);transform-origin:left">
+                <button class="qty-btn" onclick="changeQty2(-1,'q2','p2',2899)">−</button>
+                <div class="qty-val" id="q2">1</div>
+                <button class="qty-btn" onclick="changeQty2(1,'q2','p2',2899)">+</button>
+              </div>
+            </div>
+            <div class="cart-item-price" id="p2">₹2,899</div>
+          </div>
+          <div class="cart-item">
+            <div class="cart-item-img">💊</div>
+            <div>
+              <div class="cart-item-name">Sterile Surgical Gloves — Box of 100</div>
+              <div class="cart-item-meta">Disposable Supplies · NeuroFitt Originals</div>
+              <div class="qty-selector" style="transform:scale(0.9);transform-origin:left">
+                <button class="qty-btn" onclick="changeQty2(-1,'q3','p3',680)">−</button>
+                <div class="qty-val" id="q3">3</div>
+                <button class="qty-btn" onclick="changeQty2(1,'q3','p3',680)">+</button>
+              </div>
+            </div>
+            <div class="cart-item-price" id="p3">₹2,040</div>
+          </div>
+
+          <!-- Order Tracking -->
+          <div style="background:var(--gray-100);border-radius:var(--radius-lg);padding:24px;margin-top:24px">
+            <h4 style="color:var(--navy);margin-bottom:20px;font-size:16px">📦 Track Previous Order #ORD-29841</h4>
+            <div class="tracking-steps">
+              <div class="tracking-step done"><div class="tracking-dot">✓</div><div class="tracking-step-label">Confirmed</div></div>
+              <div class="tracking-step done"><div class="tracking-dot">✓</div><div class="tracking-step-label">Processing</div></div>
+              <div class="tracking-step active"><div class="tracking-dot">→</div><div class="tracking-step-label">Shipped</div></div>
+              <div class="tracking-step"><div class="tracking-dot">📦</div><div class="tracking-step-label">Delivered</div></div>
+            </div>
+            <p style="font-size:13px;color:var(--gray-600)">Expected delivery: <strong>Tomorrow, 3–7 PM</strong> · Blue Dart #BDA8823716</p>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="cart-summary">
+          <div class="summary-title">Order Summary</div>
+          <div class="summary-row"><span>Subtotal (6 items)</span><span>₹13,439</span></div>
+          <div class="summary-row"><span>Discount (MED15)</span><span style="color:var(--teal)">−₹1,344</span></div>
+          <div class="summary-row"><span>Delivery Charges</span><span style="color:var(--teal)">FREE</span></div>
+          <div class="summary-row"><span>GST (12%)</span><span>₹1,452</span></div>
+          <div class="summary-total"><span>Total Payable</span><span>₹13,547</span></div>
+
+          <div class="payment-options">
+            <div class="payment-label">PAYMENT METHOD</div>
+            <label class="payment-method selected"><input type="radio" name="pay" checked> 💳 Credit / Debit Card</label>
+            <label class="payment-method"><input type="radio" name="pay"> 📱 UPI (GPay, PhonePe, Paytm)</label>
+            <label class="payment-method"><input type="radio" name="pay"> 🏦 Net Banking</label>
+            <label class="payment-method"><input type="radio" name="pay"> 💵 Cash on Delivery</label>
+          </div>
+
+          <div class="form-group" style="margin-top:16px">
+            <label class="form-label">Promo Code</label>
+            <div style="display:flex;gap:8px">
+              <input type="text" class="form-input" placeholder="Enter code" value="MED15">
+              <button class="btn-primary" style="white-space:nowrap">Apply</button>
+            </div>
+          </div>
+
+          <button class="btn-checkout" onclick="showToast('✅ Order placed successfully!')">Proceed to Checkout →</button>
+          <p style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:12px">🔒 Secure 256-bit SSL encryption</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════ AUTH MODAL ═══════ -->
+<div class="modal-overlay" id="authModal" onclick="closeModalOnBgAuth(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2 class="modal-title">Welcome to NeuroFitt</h2>
+    <p class="modal-sub">Your trusted medical procurement platform.</p>
+    <div class="tab-row">
+      <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Login</button>
+      <button class="tab-btn" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div id="formLogin">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="doctor@hospital.in">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" placeholder="••••••••">
+      </div>
+      <button class="btn-submit" onclick="doLogin()">Login Securely</button>
+      <p style="text-align:center;font-size:13px;color:var(--gray-400);margin-top:14px">Forgot password? <a href="#" style="color:var(--blue)">Reset here</a></p>
+    </div>
+    <div id="formSignup" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="Arjun"></div>
+        <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" placeholder="Sharma"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="doctor@hospital.in"></div>
+      <div class="form-group"><label class="form-label">Account Type</label><select class="form-select"><option>Doctor / Clinician</option><option>Hospital Procurement</option><option>Medical Distributor</option><option>Medical Student</option></select></div>
+      <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" placeholder="Min. 8 characters"></div>
+      <button class="btn-submit" onclick="doSignup()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- Live Chat -->
+<button class="chat-fab" onclick="toggleChat()">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">👩‍⚕️</div>
+    <div>
+      <div class="chat-agent-name">NeuroFitt Support</div>
+      <div class="chat-status">● Online — Typically replies in 2 min</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">×</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Hello! 👋 I'm here to help with product queries, bulk orders, or any support. How can I assist you today?</div>
+  </div>
+  <div class="chat-footer">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+</div> <!-- /customerSite -->
+
+
+<!-- ═══════════════════════════════════════
+     ADMIN LOGIN SCREEN
+     Only visible when you go to /#admin
+═══════════════════════════════════════ -->
+<div id="adminLoginScreen">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0B1F3A 0%,#1A4C8B 100%);padding:20px">
+    <div style="background:white;border-radius:20px;padding:48px 40px;width:100%;max-width:420px;box-shadow:0 24px 60px rgba(11,31,58,0.3)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="logo-icon"></div>
+        <span class="logo-text">Neuro<span>Fitt</span></span>
+      </div>
+      <div style="display:inline-block;background:#FEF3C7;color:#D97706;font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.5px;margin-bottom:28px">⚙ ADMIN PANEL</div>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:26px;color:#0B1F3A;margin-bottom:6px">Admin Login</h2>
+      <p style="font-size:14px;color:#5C6878;margin-bottom:28px">Restricted access. Authorised personnel only.</p>
+      <div id="adminLoginError" style="background:#FEE2E2;color:#E53E3E;font-size:13px;padding:10px 14px;border-radius:8px;margin-bottom:14px;display:none">Invalid credentials. Please try again.</div>
+      <div class="form-group">
+        <label class="form-label">Admin Email</label>
+        <input type="email" class="form-input" id="adminEmail" placeholder="admin@neurofitt.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="adminPass" placeholder="••••••••" onkeypress="if(event.key==='Enter')doAdminLogin()">
+      </div>
+      <button class="btn-submit" onclick="doAdminLogin()">Login to Dashboard →</button>
+      <p style="text-align:center;font-size:12px;color:#9BA6B4;margin-top:20px">Demo: admin@neurofitt.com / admin123</p>
+      <p style="text-align:center;font-size:12px;color:#9BA6B4;margin-top:8px"><a href="#" onclick="exitAdmin()" style="color:#1A4C8B">← Back to store</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN DASHBOARD
+     Only visible after correct login
+═══════════════════════════════════════ -->
+<div id="adminApp">
+
+<!-- ══════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="logo-icon"></div>
+      <span class="logo-text">Neuro<span>Fitt</span></span>
+    </div>
+    <div class="login-admin-badge">⚙ ADMIN PANEL</div>
+    <h2 class="login-title">Admin Login</h2>
+    <p class="login-sub">Restricted access. Authorised personnel only.</p>
+    <div class="login-error" id="loginError">Invalid credentials. Please try again.</div>
+    <div class="form-group">
+      <label class="form-label">Admin Email</label>
+      <input type="email" class="form-input" id="adminEmail" placeholder="admin@neurofitt.com" value="admin@neurofitt.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" id="adminPass" placeholder="••••••••" value="admin123">
+    </div>
+    <button class="btn-login" onclick="doAdminLogin()">Login to Dashboard →</button>
+    <p class="login-note">🔒 Demo: email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0f6e6b6266614f616a7a7d6069667b7b216c6062">[email&#160;protected]</a> / password admin123</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADMIN APP
+══════════════════════════════════════ -->
+<div id="adminApp">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"></div>
+      <span class="logo-text">Neuro<span>Fitt</span></span>
+    </div>
+
+    <div class="sidebar-admin-label">Main Menu</div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" onclick="showSection('dashboard',this)">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a class="nav-item" onclick="showSection('orders',this)">
+        <span class="nav-icon">📦</span> Orders
+        <span class="nav-badge">12</span>
+      </a>
+      <a class="nav-item" onclick="showSection('products',this)">
+        <span class="nav-icon">🏷️</span> Products
+      </a>
+      <a class="nav-item" onclick="showSection('customers',this)">
+        <span class="nav-icon">👥</span> Customers
+      </a>
+      <a class="nav-item" onclick="showSection('inventory',this)">
+        <span class="nav-icon">🗃️</span> Inventory
+      </a>
+
+      <div class="sidebar-section-label">Finance</div>
+      <a class="nav-item" onclick="showSection('revenue',this)">
+        <span class="nav-icon">₹</span> Revenue
+      </a>
+      <a class="nav-item" onclick="showSection('coupons',this)">
+        <span class="nav-icon">🎫</span> Coupons
+      </a>
+
+      <div class="sidebar-section-label">Settings</div>
+      <a class="nav-item" onclick="showSection('settings',this)">
+        <span class="nav-icon">⚙️</span> Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-user">
+        <div class="admin-avatar">AD</div>
+        <div>
+          <div class="admin-name">Admin</div>
+          <div class="admin-role">Super Admin</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-right">
+        <button class="topbar-btn" onclick="showToast('📤 Report exported!')">Export CSV</button>
+        <button class="btn-primary" onclick="openProductModal()">+ Add Product</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="page-section active" id="section-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-icon">₹</span>
+            <div class="stat-val">₹24.6L</div>
+            <div class="stat-label">Revenue this month</div>
+            <div class="stat-change up">↑ 12% from last month</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">📦</span>
+            <div class="stat-val">342</div>
+            <div class="stat-label">Orders this month</div>
+            <div class="stat-change up">↑ 8% from last month</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🏷️</span>
+            <div class="stat-val">1,240</div>
+            <div class="stat-label">Active products</div>
+            <div class="stat-change up">↑ 24 added this week</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">👥</span>
+            <div class="stat-val">5,024</div>
+            <div class="stat-label">Registered customers</div>
+            <div class="stat-change up">↑ 134 new this month</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom:20px">
+          <div class="chart-box">
+            <div class="chart-label">Sales by Category</div>
+            <div class="chart-sub">This month's breakdown</div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Surgical</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:82%"></div></div><div class="mini-bar-val">₹8.2L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Diagnostic</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:60%"></div></div><div class="mini-bar-val">₹6.0L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Disposables</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:48%"></div></div><div class="mini-bar-val">₹4.8L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Infusion</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:32%"></div></div><div class="mini-bar-val">₹3.2L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Furniture</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:24%"></div></div><div class="mini-bar-val">₹2.4L</div></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Order Status Overview</div>
+            <div class="chart-sub">All orders this month</div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Delivered</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:70%;background:var(--teal)"></div></div><div class="mini-bar-val">240</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Shipped</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:25%;background:var(--gold)"></div></div><div class="mini-bar-val">68</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Processing</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:10%;background:var(--sky)"></div></div><div class="mini-bar-val">26</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Cancelled</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:3%;background:var(--danger)"></div></div><div class="mini-bar-val">8</div></div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-card-header">
+            <div class="table-card-title">Recent Orders</div>
+            <button class="topbar-btn" onclick="showSection('orders',null)">View All →</button>
+          </div>
+          <table>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Products</th><th>Amount</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>#ORD-29841</td><td>Fortis Hospital, Delhi</td><td>Trocar Set × 5</td><td>₹21,250</td><td><span class="status-pill shipped">Shipped</span></td><td>20 Mar 2025</td><td><button class="topbar-btn" style="padding:5px 12px;font-size:12px" onclick="showToast('Order details opened')">View</button></td></tr>
+              <tr><td>#ORD-29840</td><td>Dr. A. Malhotra</td><td>Stethoscope × 1</td><td>₹2,899</td><td><span class="status-pill delivered">Delivered</span></td><td>19 Mar 2025</td><td><button class="topbar-btn" style="padding:5px 12px;font-size:12px" onclick="showToast('Order details opened')">View</button></td></tr>
+              <tr><td>#ORD-29839</td><td>Apollo Clinic, Mumbai</td><td>Gloves × 20 boxes</td><td>₹13,600</td><td><span class="status-pill processing">Processing</span></td><td>19 Mar 2025</td><td><button class="topbar-btn" style="padding:5px 12px;font-size:12px" onclick="showToast('Order details opened')">View</button></td></tr>
+              <tr><td>#ORD-29838</td><td>MedLife Distributors</td><td>BP Monitor × 10</td><td>₹18,500</td><td><span class="status-pill delivered">Delivered</span></td><td>18 Mar 2025</td><td><button class="topbar-btn" style="padding:5px 12px;font-size:12px" onclick="showToast('Order details opened')">View</button></td></tr>
+              <tr><td>#ORD-29837</td><td>Dr. P. Sharma</td><td>Oximeter × 3</td><td>₹3,597</td><td><span class="status-pill delivered">Delivered</span></td><td>18 Mar 2025</td><td><button class="topbar-btn" style="padding:5px 12px;font-size:12px" onclick="showToast('Order details opened')">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── ORDERS ── -->
+      <div class="page-section" id="section-orders">
+        <div class="search-bar">
+          <input type="text" class="search-input" placeholder="🔍  Search by order ID, customer name...">
+          <select class="filter-select"><option>All Status</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
+          <select class="filter-select"><option>All Time</option><option>Today</option><option>This Week</option><option>This Month</option></select>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header">
+            <div class="table-card-title">All Orders</div>
+            <button class="topbar-btn" onclick="showToast('📤 Orders exported!')">Export CSV</button>
+          </div>
+          <table>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Products</th><th>Amount</th><th>Payment</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>#ORD-29841</td><td>Fortis Hospital, Delhi</td><td>Trocar Set × 5</td><td>₹21,250</td><td>✅ Paid</td><td><span class="status-pill shipped">Shipped</span></td><td>20 Mar</td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Viewed order')">👁</button><button class="icon-btn" onclick="showToast('Status updated!')">✏️</button></div></td></tr>
+              <tr><td>#ORD-29840</td><td>Dr. A. Malhotra</td><td>Stethoscope × 1</td><td>₹2,899</td><td>✅ Paid</td><td><span class="status-pill delivered">Delivered</span></td><td>19 Mar</td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Viewed order')">👁</button><button class="icon-btn" onclick="showToast('Status updated!')">✏️</button></div></td></tr>
+              <tr><td>#ORD-29839</td><td>Apollo Clinic, Mumbai</td><td>Gloves × 20 boxes</td><td>₹13,600</td><td>✅ Paid</td><td><span class="status-pill processing">Processing</span></td><td>19 Mar</td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Viewed order')">👁</button><button class="icon-btn" onclick="showToast('Status updated!')">✏️</button></div></td></tr>
+              <tr><td>#ORD-29838</td><td>MedLife Distributors</td><td>BP Monitor × 10</td><td>₹18,500</td><td>✅ Paid</td><td><span class="status-pill delivered">Delivered</span></td><td>18 Mar</td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Viewed order')">👁</button><button class="icon-btn" onclick="showToast('Status updated!')">✏️</button></div></td></tr>
+              <tr><td>#ORD-29837</td><td>Dr. P. Sharma</td><td>Oximeter × 3</td><td>₹3,597</td><td>✅ Paid</td><td><span class="status-pill delivered">Delivered</span></td><td>18 Mar</td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Viewed order')">👁</button><button class="icon-btn" onclick="showToast('Status updated!')">✏️</button></div></td></tr>
+              <tr><td>#ORD-29836</td><td>City Clinic, Pune</td><td>Surgical Set × 2</td><td>₹9,400</td><td>⏳ Pending</td><td><span class="status-pill processing">Processing</span></td><td>17 Mar</td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Viewed order')">👁</button><button class="icon-btn" onclick="showToast('Status updated!')">✏️</button></div></td></tr>
+              <tr><td>#ORD-29835</td><td>Dr. R. Mehta</td><td>BP Cuff × 1</td><td>₹1,250</td><td>✅ Paid</td><td><span class="status-pill cancelled">Cancelled</span></td><td>17 Mar</td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Viewed order')">👁</button><button class="icon-btn" onclick="showToast('Status updated!')">✏️</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── PRODUCTS ── -->
+      <div class="page-section" id="section-products">
+        <div class="search-bar">
+          <input type="text" class="search-input" placeholder="🔍  Search products by name, SKU...">
+          <select class="filter-select"><option>All Categories</option><option>Surgical Instruments</option><option>Diagnostic Equipment</option><option>Disposables</option></select>
+          <select class="filter-select"><option>All Status</option><option>Active</option><option>Inactive</option><option>Low Stock</option></select>
+          <button class="btn-primary" onclick="openProductModal()">+ Add Product</button>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header">
+            <div class="table-card-title">Product Catalogue</div>
+            <button class="topbar-btn" onclick="showToast('📤 Products exported!')">Export CSV</button>
+          </div>
+          <table>
+            <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Sales</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><div class="prod-img-cell"><div class="prod-thumb">🔬</div><div><div class="prod-name-cell">Laparoscopic Trocar Set</div><div class="prod-sku">SKU: NF-SUR-001</div></div></div></td><td>Surgical Instruments</td><td>₹4,250</td><td>142</td><td>486</td><td><span class="status-pill active">Active</span></td><td><div class="action-group"><button class="icon-btn" onclick="openProductModal()">✏️</button><button class="icon-btn del" onclick="showToast('❌ Product deleted')">🗑</button></div></td></tr>
+              <tr><td><div class="prod-img-cell"><div class="prod-thumb">🩺</div><div><div class="prod-name-cell">Digital Stethoscope Pro HD</div><div class="prod-sku">SKU: NF-DIA-012</div></div></div></td><td>Diagnostic Equipment</td><td>₹2,899</td><td>8</td><td>312</td><td><span class="status-pill low">Low Stock</span></td><td><div class="action-group"><button class="icon-btn" onclick="openProductModal()">✏️</button><button class="icon-btn del" onclick="showToast('❌ Product deleted')">🗑</button></div></td></tr>
+              <tr><td><div class="prod-img-cell"><div class="prod-thumb">💊</div><div><div class="prod-name-cell">Sterile Surgical Gloves</div><div class="prod-sku">SKU: NF-DIS-034</div></div></div></td><td>Disposable Supplies</td><td>₹680</td><td>2400</td><td>891</td><td><span class="status-pill active">Active</span></td><td><div class="action-group"><button class="icon-btn" onclick="openProductModal()">✏️</button><button class="icon-btn del" onclick="showToast('❌ Product deleted')">🗑</button></div></td></tr>
+              <tr><td><div class="prod-img-cell"><div class="prod-thumb">🔭</div><div><div class="prod-name-cell">Portable Pulse Oximeter SpO2</div><div class="prod-sku">SKU: NF-DIA-028</div></div></div></td><td>Diagnostic Equipment</td><td>₹1,199</td><td>67</td><td>224</td><td><span class="status-pill active">Active</span></td><td><div class="action-group"><button class="icon-btn" onclick="openProductModal()">✏️</button><button class="icon-btn del" onclick="showToast('❌ Product deleted')">🗑</button></div></td></tr>
+              <tr><td><div class="prod-img-cell"><div class="prod-thumb">💉</div><div><div class="prod-name-cell">IV Infusion Set — Pack of 50</div><div class="prod-sku">SKU: NF-INF-007</div></div></div></td><td>Injection & Infusion</td><td>₹1,450</td><td>0</td><td>540</td><td><span class="status-pill inactive">Out of Stock</span></td><td><div class="action-group"><button class="icon-btn" onclick="openProductModal()">✏️</button><button class="icon-btn del" onclick="showToast('❌ Product deleted')">🗑</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── CUSTOMERS ── -->
+      <div class="page-section" id="section-customers">
+        <div class="search-bar">
+          <input type="text" class="search-input" placeholder="🔍  Search customers by name, email...">
+          <select class="filter-select"><option>All Types</option><option>Doctor / Clinician</option><option>Hospital Procurement</option><option>Medical Distributor</option></select>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header">
+            <div class="table-card-title">All Customers</div>
+          </div>
+          <table>
+            <thead><tr><th>Customer</th><th>Type</th><th>Orders</th><th>Total Spent</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fortis Hospital, Delhi</strong><br><small style="color:var(--gray-400)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dbaba9b4b8aea9beb6beb5af9bbdb4a9afb2a8f5b2b5">[email&#160;protected]</a></small></td><td>Hospital Procurement</td><td>24</td><td>₹4,82,000</td><td>Jan 2023</td><td><span class="status-pill active">Active</span></td><td><button class="icon-btn" onclick="showToast('Customer profile opened')">👁</button></td></tr>
+              <tr><td><strong>Dr. Arjun Malhotra</strong><br><small style="color:var(--gray-400)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e78395c98a868b8f88939586a7808a868e8bc984888a">[email&#160;protected]</a></small></td><td>Doctor / Clinician</td><td>8</td><td>₹24,500</td><td>Mar 2023</td><td><span class="status-pill active">Active</span></td><td><button class="icon-btn" onclick="showToast('Customer profile opened')">👁</button></td></tr>
+              <tr><td><strong>Apollo Clinic, Mumbai</strong><br><small style="color:var(--gray-400)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4536312a37200524352a29292a26292c2b2c266b2c2b">[email&#160;protected]</a></small></td><td>Hospital Procurement</td><td>18</td><td>₹2,10,000</td><td>Jun 2023</td><td><span class="status-pill active">Active</span></td><td><button class="icon-btn" onclick="showToast('Customer profile opened')">👁</button></td></tr>
+              <tr><td><strong>MedLife Distributors</strong><br><small style="color:var(--gray-400)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5e312c3a3b2c2d1e333b3a3237383b703d31703730">[email&#160;protected]</a></small></td><td>Medical Distributor</td><td>56</td><td>₹12,40,000</td><td>Nov 2022</td><td><span class="status-pill active">Active</span></td><td><button class="icon-btn" onclick="showToast('Customer profile opened')">👁</button></td></tr>
+              <tr><td><strong>Dr. P. Sharma</strong><br><small style="color:var(--gray-400)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0575766d64776864456d606469716d68646c692b6c6b">[email&#160;protected]</a></small></td><td>Doctor / Clinician</td><td>3</td><td>₹7,200</td><td>Feb 2024</td><td><span class="status-pill inactive">Inactive</span></td><td><button class="icon-btn" onclick="showToast('Customer profile opened')">👁</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── INVENTORY ── -->
+      <div class="page-section" id="section-inventory">
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-icon">✅</span><div class="stat-val">1,180</div><div class="stat-label">In stock products</div></div>
+          <div class="stat-card"><span class="stat-icon">⚠️</span><div class="stat-val">42</div><div class="stat-label">Low stock (under 10)</div><div class="stat-change down">Needs restocking</div></div>
+          <div class="stat-card"><span class="stat-icon">❌</span><div class="stat-val">18</div><div class="stat-label">Out of stock</div><div class="stat-change down">Action required</div></div>
+          <div class="stat-card"><span class="stat-icon">📦</span><div class="stat-val">₹86L</div><div class="stat-label">Total inventory value</div></div>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header"><div class="table-card-title">Low Stock Alerts</div></div>
+          <table>
+            <thead><tr><th>Product</th><th>SKU</th><th>Current Stock</th><th>Reorder Level</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Digital Stethoscope Pro HD</td><td>NF-DIA-012</td><td>8</td><td>20</td><td><span class="status-pill low">Low Stock</span></td><td><button class="btn-primary" style="padding:6px 14px;font-size:12px" onclick="showToast('Restock order placed!')">Restock</button></td></tr>
+              <tr><td>IV Infusion Set Pack 50</td><td>NF-INF-007</td><td>0</td><td>50</td><td><span class="status-pill cancelled">Out of Stock</span></td><td><button class="btn-primary" style="padding:6px 14px;font-size:12px" onclick="showToast('Restock order placed!')">Restock</button></td></tr>
+              <tr><td>Sterile Suture Pack 3/0</td><td>NF-SUR-092</td><td>5</td><td>30</td><td><span class="status-pill low">Low Stock</span></td><td><button class="btn-primary" style="padding:6px 14px;font-size:12px" onclick="showToast('Restock order placed!')">Restock</button></td></tr>
+              <tr><td>Surgical Mask N95 Box</td><td>NF-DIS-201</td><td>12</td><td>100</td><td><span class="status-pill low">Low Stock</span></td><td><button class="btn-primary" style="padding:6px 14px;font-size:12px" onclick="showToast('Restock order placed!')">Restock</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── REVENUE ── -->
+      <div class="page-section" id="section-revenue">
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-icon">📅</span><div class="stat-val">₹24.6L</div><div class="stat-label">This month</div><div class="stat-change up">↑ 12% vs last month</div></div>
+          <div class="stat-card"><span class="stat-icon">📆</span><div class="stat-val">₹2.1Cr</div><div class="stat-label">This financial year</div><div class="stat-change up">↑ 34% vs last year</div></div>
+          <div class="stat-card"><span class="stat-icon">💳</span><div class="stat-val">₹7,189</div><div class="stat-label">Avg. order value</div><div class="stat-change up">↑ 5% this month</div></div>
+          <div class="stat-card"><span class="stat-icon">🔄</span><div class="stat-val">68%</div><div class="stat-label">Repeat customer rate</div><div class="stat-change up">↑ 3% this month</div></div>
+        </div>
+        <div class="chart-box full-col">
+          <div class="chart-label">Monthly Revenue (FY 2024-25)</div>
+          <div class="chart-sub">All amounts in lakhs (₹)</div>
+          <div style="margin-top:16px">
+            <div class="mini-bar-row"><div class="mini-bar-label">Apr</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:58%"></div></div><div class="mini-bar-val">₹14.5L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">May</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:62%"></div></div><div class="mini-bar-val">₹15.5L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Jun</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:66%"></div></div><div class="mini-bar-val">₹16.5L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Jul</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:72%"></div></div><div class="mini-bar-val">₹18.0L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Aug</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:68%"></div></div><div class="mini-bar-val">₹17.0L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Sep</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:76%"></div></div><div class="mini-bar-val">₹19.0L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Oct</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:80%"></div></div><div class="mini-bar-val">₹20.0L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Nov</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:84%"></div></div><div class="mini-bar-val">₹21.0L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Dec</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:90%"></div></div><div class="mini-bar-val">₹22.5L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Jan</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:88%"></div></div><div class="mini-bar-val">₹22.0L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Feb</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:87%"></div></div><div class="mini-bar-val">₹21.8L</div></div>
+            <div class="mini-bar-row"><div class="mini-bar-label">Mar</div><div class="mini-bar-track"><div class="mini-bar-fill" style="width:98%"></div></div><div class="mini-bar-val">₹24.6L</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── COUPONS ── -->
+      <div class="page-section" id="section-coupons">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+          <button class="btn-primary" onclick="showToast('Coupon creation form coming soon!')">+ Create Coupon</button>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header"><div class="table-card-title">Active Coupons</div></div>
+          <table>
+            <thead><tr><th>Code</th><th>Discount</th><th>Min Order</th><th>Uses</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><strong>MEDCORE15</strong></td><td>15% OFF</td><td>₹1,000</td><td>248 / 500</td><td>31 Mar 2025</td><td><span class="status-pill active">Active</span></td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Coupon paused')">⏸</button><button class="icon-btn del" onclick="showToast('Coupon deleted')">🗑</button></div></td></tr>
+              <tr><td><strong>HOSPITAL10</strong></td><td>10% OFF</td><td>₹5,000</td><td>84 / ∞</td><td>No expiry</td><td><span class="status-pill active">Active</span></td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Coupon paused')">⏸</button><button class="icon-btn del" onclick="showToast('Coupon deleted')">🗑</button></div></td></tr>
+              <tr><td><strong>BULK20</strong></td><td>20% OFF</td><td>₹25,000</td><td>12 / 50</td><td>15 Apr 2025</td><td><span class="status-pill active">Active</span></td><td><div class="action-group"><button class="icon-btn" onclick="showToast('Coupon paused')">⏸</button><button class="icon-btn del" onclick="showToast('Coupon deleted')">🗑</button></div></td></tr>
+              <tr><td><strong>WELCOME5</strong></td><td>₹200 OFF</td><td>₹500</td><td>500 / 500</td><td>Expired</td><td><span class="status-pill inactive">Expired</span></td><td><div class="action-group"><button class="icon-btn del" onclick="showToast('Coupon deleted')">🗑</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── SETTINGS ── -->
+      <div class="page-section" id="section-settings">
+        <div class="two-col">
+          <div class="chart-box">
+            <div class="chart-label">Store Settings</div>
+            <div class="chart-sub">Basic configuration</div>
+            <div class="form-group" style="margin-top:16px"><label class="form-label">Store Name</label><input type="text" class="form-input" value="NeuroFitt"></div>
+            <div class="form-group"><label class="form-label">Contact Email</label><input type="email" class="form-input" value="support@neurofitt.com"></div>
+            <div class="form-group"><label class="form-label">GST Number</label><input type="text" class="form-input" value="07AABCU9603R1ZP"></div>
+            <div class="form-group"><label class="form-label">Currency</label><select class="form-select-full"><option>INR (₹)</option><option>USD ($)</option></select></div>
+            <button class="btn-save" style="width:100%;margin-top:4px" onclick="showToast('✅ Settings saved!')">Save Settings</button>
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Backend API Config</div>
+            <div class="chart-sub" style="color:var(--warning)">⚠ Connect your backend here</div>
+            <div class="form-group" style="margin-top:16px">
+              <label class="form-label">API Base URL</label>
+              <input type="text" class="form-input" id="apiUrlInput" value="http://localhost:5000/api">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Admin JWT Token</label>
+              <input type="text" class="form-input" id="jwtDisplay" placeholder="Automatically set on login" readonly style="background:var(--gray-50);font-size:12px">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Connection Status</label>
+              <div id="connStatus" style="padding:10px 14px;background:var(--gray-100);border-radius:8px;font-size:13px;color:var(--gray-600)">⚪ Not tested</div>
+            </div>
+            <button class="btn-save" style="width:100%" onclick="testConnection()">Test Connection</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /adminApp -->
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModalOnBgAuth(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Add New Product</h3>
+      <button class="modal-close" onclick="closeProductModal()">×</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Product Name</label><input type="text" class="form-input" placeholder="e.g. Laparoscopic Trocar Set"></div>
+      <div class="form-group"><label class="form-label">SKU</label><input type="text" class="form-input" placeholder="NF-SUR-001"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Category</label><select class="form-select-full"><option>Surgical Instruments</option><option>Diagnostic Equipment</option><option>Disposable Supplies</option><option>Injection & Infusion</option><option>Hospital Furniture</option></select></div>
+      <div class="form-group"><label class="form-label">Brand</label><input type="text" class="form-input" placeholder="NeuroFitt Originals"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Price (₹)</label><input type="number" class="form-input" placeholder="4250"></div>
+      <div class="form-group"><label class="form-label">Original Price (₹)</label><input type="number" class="form-input" placeholder="5000"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Stock Quantity</label><input type="number" class="form-input" placeholder="100"></div>
+      <div class="form-group"><label class="form-label">Status</label><select class="form-select-full"><option>Active</option><option>Inactive</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" placeholder="Describe the product, specifications, certifications..."></textarea></div>
+    <div class="form-group"><label class="form-label">Product Image URL</label><input type="text" class="form-input" placeholder="https://... or upload coming in Phase 3"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeProductModal()">Cancel</button>
+      <button class="btn-save" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+
+</div> <!-- /adminApp -->
+
+<!-- ═══════════════════════════════════════
+     COMBINED JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // BACKEND CONFIG — change when backend live
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  const API_BASE = 'http://localhost:5000/api';
+  const TOKEN_KEY = 'neurofitt_token';
+  const ADMIN_TOKEN_KEY = 'neurofitt_admin_token';
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // ROUTING — decides customer vs admin view
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  function checkRoute() {
+    if (window.location.hash === '#/admin') {
+      enterAdminMode();
+    } else {
+      exitAdmin();
+    }
+  }
+
+  function enterAdminMode() {
+    document.body.classList.add('admin-mode');
+    window.location.hash = '#/admin';
+    const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+    if (token) {
+      showAdminDashboard({ name: 'Admin', role: 'Super Admin' });
+    } else {
+      document.getElementById('adminLoginScreen').style.display = 'block';
+      document.getElementById('adminApp').style.display = 'none';
+    }
+  }
+
+  function exitAdmin() {
+    document.body.classList.remove('admin-mode');
+    document.getElementById('adminLoginScreen').style.display = 'none';
+    document.getElementById('adminApp').style.display = 'none';
+    if (window.location.hash === '#/admin') {
+      history.pushState('', document.title, window.location.pathname);
+    }
+  }
+
+  window.addEventListener('hashchange', checkRoute);
+  window.addEventListener('DOMContentLoaded', checkRoute);
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // ADMIN AUTH
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  async function doAdminLogin() {
+    const email = document.getElementById('adminEmail').value;
+    const pass = document.getElementById('adminPass').value;
+    document.getElementById('adminLoginError').style.display = 'none';
+
+    // BACKEND CALL — uncomment when backend is live:
+    // const data = await apiFetch('/auth/admin-login', { method:'POST', body: JSON.stringify({email, password: pass}) });
+    // if (data?.token) { localStorage.setItem(ADMIN_TOKEN_KEY, data.token); showAdminDashboard(data.admin); return; }
+    // document.getElementById('adminLoginError').style.display = 'block'; return;
+
+    // DEMO MODE:
+    if (email === 'admin@neurofitt.com' && pass === 'admin123') {
+      localStorage.setItem(ADMIN_TOKEN_KEY, 'demo_admin_token');
+      showAdminDashboard({ name: 'Admin', role: 'Super Admin' });
+    } else {
+      document.getElementById('adminLoginError').style.display = 'block';
+    }
+  }
+
+  function showAdminDashboard(admin) {
+    document.getElementById('adminLoginScreen').style.display = 'none';
+    document.getElementById('adminApp').style.display = 'block';
+    const nameEl = document.querySelector('.admin-name');
+    const roleEl = document.querySelector('.admin-role');
+    const avatarEl = document.querySelector('.admin-avatar');
+    if (nameEl) nameEl.textContent = admin.name || 'Admin';
+    if (roleEl) roleEl.textContent = admin.role || 'Super Admin';
+    if (avatarEl) avatarEl.textContent = (admin.name || 'AD').substring(0,2).toUpperCase();
+  }
+
+  function doLogout() {
+    localStorage.removeItem(ADMIN_TOKEN_KEY);
+    document.getElementById('adminApp').style.display = 'none';
+    document.getElementById('adminLoginScreen').style.display = 'block';
+    showToast('Logged out successfully');
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // ADMIN NAVIGATION
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  function showSection(id, el) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    const sec = document.getElementById('section-' + id);
+    if (sec) sec.classList.add('active');
+    if (el) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      el.classList.add('active');
+    }
+    const titles = { dashboard:'Dashboard', orders:'Orders', products:'Products', customers:'Customers', inventory:'Inventory', revenue:'Revenue', coupons:'Coupons', settings:'Settings' };
+    const titleEl = document.getElementById('topbarTitle');
+    if (titleEl) titleEl.textContent = titles[id] || id;
+  }
+
+  function openProductModal() { document.getElementById('productModal').classList.add('open'); }
+  function closeProductModal() { document.getElementById('productModal').classList.remove('open'); }
+  function closeModalOnBg(e) { if (e.target.classList.contains('modal-overlay')) closeProductModal(); }
+  async function saveProduct() { showToast('✅ Product saved!'); closeProductModal(); }
+
+  async function testConnection() {
+    const url = document.getElementById('apiUrlInput') ? document.getElementById('apiUrlInput').value : API_BASE;
+    const el = document.getElementById('connStatus');
+    if (el) el.textContent = '🔄 Testing...';
+    try {
+      const res = await fetch(url + '/health');
+      if (el) { el.style.color = res.ok ? 'var(--success)' : 'var(--warning)'; el.textContent = res.ok ? '✅ Connected!' : '⚠ Error: ' + res.status; }
+    } catch (e) {
+      if (el) { el.style.color = 'var(--danger)'; el.textContent = '❌ Cannot reach backend. Is your server running?'; }
+    }
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // CUSTOMER FUNCTIONS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  let cartCount = 3;
+  let qty = 1;
+
+  async function apiFetch(endpoint, options = {}) {
+    const token = localStorage.getItem(TOKEN_KEY);
+    try {
+      const res = await fetch(API_BASE + endpoint, {
+        headers: { 'Content-Type': 'application/json', ...(token ? { 'Authorization': 'Bearer ' + token } : {}), ...options.headers },
+        ...options
+      });
+      if (res.status === 401) { localStorage.removeItem(TOKEN_KEY); showToast('Session expired. Please login again.'); return null; }
+      return res.json();
+    } catch(e) { return null; }
+  }
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const pg = document.getElementById('page-' + id);
+    if (pg) pg.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function setActive(el) {
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if (el) el.classList.add('active');
+  }
+
+  function openModal(tab) {
+    document.getElementById('authModal').classList.add('open');
+    switchTab(tab);
+  }
+
+  function closeModal() { document.getElementById('authModal').classList.remove('open'); }
+
+  function closeModalOnBgAuth(e) { if (e.target === document.getElementById('authModal')) closeModal(); }
+
+  function switchTab(tab) {
+    document.getElementById('formLogin').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('formSignup').style.display = tab === 'signup' ? 'block' : 'none';
+    document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+    document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
+  }
+
+  function toggleWish(btn) {
+    btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+    showToast(btn.textContent === '❤️' ? '❤️ Added to Wishlist' : '💔 Removed from Wishlist');
+  }
+
+  function toggleWishPage(btn) { btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍'; }
+
+  function addToCart() {
+    cartCount++;
+    const badge = document.getElementById('cartBadge');
+    if (badge) badge.textContent = cartCount;
+    showToast('🛒 Added to cart!');
+  }
+
+  function changeQty(d) {
+    qty = Math.max(1, qty + d);
+    const el = document.getElementById('qtyVal');
+    if (el) el.textContent = qty;
+  }
+
+  function changeQty2(d, qId, pId, price) {
+    let el = document.getElementById(qId);
+    let val = Math.max(1, parseInt(el.textContent) + d);
+    el.textContent = val;
+    document.getElementById(pId).textContent = '₹' + (val * price).toLocaleString('en-IN');
+  }
+
+  async function doLogin() {
+    const email = document.querySelector('#formLogin input[type=email]').value;
+    const password = document.querySelector('#formLogin input[type=password]').value;
+    if (!email || !password) { showToast('Please fill all fields'); return; }
+    // BACKEND CALL:
+    // const data = await apiFetch('/auth/login', { method:'POST', body: JSON.stringify({email,password}) });
+    // if (data?.token) { localStorage.setItem(TOKEN_KEY, data.token); closeModal(); showToast('👋 Welcome back!'); return; }
+    closeModal(); showToast('👋 Welcome back! (Demo mode)');
+  }
+
+  async function doSignup() {
+    closeModal(); showToast('✅ Account created! (Demo mode)');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function toggleChat() { document.getElementById('chatWindow').classList.toggle('open'); }
+
+  function sendChat() {
+    const input = document.getElementById('chatInput');
+    const body = document.getElementById('chatBody');
+    const msg = input.value.trim();
+    if (!msg) return;
+    body.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+    input.value = '';
+    setTimeout(() => {
+      const replies = [
+        "Thank you for reaching out! Our team will get back to you shortly.",
+        "I can help with that! Could you share your institution name and products you're interested in?",
+        "For bulk orders, we offer custom pricing with NET-30 credit terms for verified institutions.",
+        "All our products are ISO 13485 certified. Would you like documentation for a specific product?"
+      ];
+      body.innerHTML += `<div class="chat-msg bot">${replies[Math.floor(Math.random()*replies.length)]}</div>`;
+      body.scrollTop = body.scrollHeight;
+    }, 900);
+  }
+
+  function submitContact() { showToast('✅ Message sent! We\'ll respond within 24 hours.'); }
+</script>
+</body>
+</html>
